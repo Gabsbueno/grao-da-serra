@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PourScene } from './components/PourScene';
+import { Hero } from './components/Hero';
 import { ProductSummary } from './components/ProductSummary';
 import { Quote } from './components/Quote';
 import { WhyUs } from './components/WhyUs';
@@ -9,11 +9,11 @@ export default function App() {
 
   return (
     <>
-      <PourScene />
+      <Hero />
       <main>
         <WhyUs />
         <Quote onSelect={setQuantity} />
-        <div id="comprar" className="section light buy">
+        <div id="comprar" className="buy">
           <ProductSummary quantity={quantity} onChange={setQuantity} />
         </div>
       </main>
