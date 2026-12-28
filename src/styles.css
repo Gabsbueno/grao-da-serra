@@ -1,0 +1,21 @@
+:root {
+  --forest: #0f2a22; --leaf: #1f6b4f; --ripe: #f2c14e; --paper: #f4f7f5; --line: #c5d3cc;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--forest); color: var(--paper); line-height: 1.5; }
+.layout { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 3rem 2rem;
+  background: radial-gradient(circle at 50% 65%, #235a45, var(--forest) 65%); }
+h1 { margin: 0; max-width: 12ch; font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 800; line-height: 1; text-align: center; }
+.bag { width: min(100%, 19rem); }
+.panel { display: flex; flex-direction: column; justify-content: center; padding: 3rem clamp(1.5rem, 5vw, 5rem); background: var(--paper); color: var(--forest); }
+h2 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.15; }
+.quantity { display: flex; align-items: center; gap: 1.25rem; margin: 1.5rem 0; font-size: 1.25rem; }
+.quantity button { width: 3rem; height: 3rem; border: 2px solid var(--leaf); border-radius: 50%; background: none; color: var(--leaf); font-size: 1.4rem; cursor: pointer; }
+.quantity button:hover:enabled { background: var(--leaf); color: var(--paper); }
+.quantity button:disabled { border-color: var(--line); color: var(--line); cursor: default; }
+button:focus-visible { outline: 3px solid var(--ripe); outline-offset: 2px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+.total strong { font-size: 2rem; }
+@media (max-width: 48rem) { .layout { grid-template-columns: 1fr; } }
