@@ -1,19 +1,23 @@
 import { useState } from 'react';
-import { CoffeeBag } from './components/CoffeeBag';
+import { PourScene } from './components/PourScene';
 import { ProductSummary } from './components/ProductSummary';
+import { Quote } from './components/Quote';
+import { WhyUs } from './components/WhyUs';
 
 export default function App() {
   const [quantity, setQuantity] = useState(1);
 
   return (
-    <main className="layout">
-      <header className="hero">
-        <h1>Café de altitude, direto na sua xícara</h1>
-        <CoffeeBag />
-      </header>
-      <div className="panel">
-        <ProductSummary quantity={quantity} onChange={setQuantity} />
-      </div>
-    </main>
+    <>
+      <PourScene />
+      <main>
+        <WhyUs />
+        <Quote onSelect={setQuantity} />
+        <div id="comprar" className="section light buy">
+          <ProductSummary quantity={quantity} onChange={setQuantity} />
+        </div>
+      </main>
+      <footer>Grão da Serra é uma marca fictícia, criada para um desafio técnico.</footer>
+    </>
   );
 }

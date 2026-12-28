@@ -1,4 +1,4 @@
-import { formatBRL, product } from '../data/product';
+import { calcTotal, formatBRL, product } from '../data/product';
 
 interface Props {
   quantity: number;
@@ -15,7 +15,7 @@ export function ProductSummary({ quantity, onChange }: Props) {
         <output aria-live="polite">{quantity}</output>
         <button type="button" aria-label="Aumentar" disabled={quantity >= product.maxQuantity} onClick={() => onChange(quantity + 1)}>+</button>
       </div>
-      <p className="total">Total: <strong>{formatBRL(product.priceInCents * quantity)}</strong></p>
+      <p className="total">Total: <strong>{formatBRL(calcTotal(quantity))}</strong></p>
     </section>
   );
 }

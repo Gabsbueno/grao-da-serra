@@ -7,3 +7,14 @@ export const product = {
 
 export const formatBRL = (cents: number) =>
   (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+export const tiers = [
+  { min: 1, discount: 0 },
+  { min: 3, discount: 0.05 },
+  { min: 5, discount: 0.1 },
+];
+
+export function calcTotal(quantity: number) {
+  const tier = [...tiers].reverse().find((t) => quantity >= t.min)!;
+  return Math.round(product.priceInCents * quantity * (1 - tier.discount));
+}
