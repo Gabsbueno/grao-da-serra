@@ -2,7 +2,7 @@ export type Status = 'pending' | 'approved' | 'declined' | 'cancelled' | 'failed
 export type Action = 'approve' | 'decline' | 'cancel';
 export interface Payment { id: string; status: Status; pixCode?: string }
 
-const BASE = 'https://www.juntosefaz.com.br/gateway/api/v1';
+const BASE = '/jsf'; // proxy definido em vite.config.ts
 const TOKEN = import.meta.env.VITE_GATEWAY_TOKEN;
 export const isMock = import.meta.env.VITE_GATEWAY_MODE !== 'sandbox';
 
