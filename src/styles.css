@@ -41,3 +41,13 @@ footer { font-size: .85rem; }
 @media (max-width: 52rem) { .view { height: 60svh; min-height: 26rem; } .serra svg { height: 62%; } }
 .serra svg { left: 0; }
 @media (min-width: 100rem) { :root { font-size: clamp(16px, 0.9vw, 24px); } }
+.form { display: grid; gap: 1rem; }
+.field { display: grid; gap: .25rem; }
+.field label, legend { font-weight: 700; }
+.field input { font: inherit; padding: .75rem 1rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.field input:focus { outline: 3px solid var(--leaf); outline-offset: 1px; }
+.field input[aria-invalid='true'] { border-color: var(--sun); }
+.field small { color: #a33c18; font-size: .9rem; }
+fieldset { display: flex; gap: 1.5rem; border: 0; padding: 0; margin: 0; }
+fieldset label { display: flex; gap: .4rem; align-items: center; }
+.pay { padding: 1rem; border: 0; border-radius: 99px; background: var(--forest); color: var(--ripe); font-weight: 700; }
