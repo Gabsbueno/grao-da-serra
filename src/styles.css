@@ -51,3 +51,13 @@ footer { font-size: .85rem; }
 fieldset { display: flex; gap: 1.5rem; border: 0; padding: 0; margin: 0; }
 fieldset label { display: flex; gap: .4rem; align-items: center; }
 .pay { padding: 1rem; border: 0; border-radius: 99px; background: var(--forest); color: var(--ripe); font-weight: 700; }
+[hidden] { display: none !important; }
+.steps, .status { display: grid; gap: 1.5rem; }
+.status code { overflow-wrap: anywhere; padding: 1rem; background: #fff; border: 2px dashed var(--line); border-radius: 12px; }
+.status button:not(.pay) { padding: .8rem; border: 2px solid var(--forest); border-radius: 99px; background: none; }
+button:disabled { cursor: wait; }
+.mock { margin: 0; padding: .5rem 1rem; border-radius: 12px; background: #fdecc0; font-size: .9rem; }
+.error { color: #a33c18; }
+.loading .steam { animation-duration: .8s; }
+.view:is(.declined, .failed, .cancelled) .serra { background: #3b414a; }
+.view:is(.declined, .failed, .cancelled) .cloud { fill: #9aa0a8; }
