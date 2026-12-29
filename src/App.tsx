@@ -1,23 +1,24 @@
 import { useState } from 'react';
-import { Hero } from './components/Hero';
 import { ProductSummary } from './components/ProductSummary';
-import { Quote } from './components/Quote';
-import { WhyUs } from './components/WhyUs';
+import { Serra } from './components/Serra';
+import { product } from './data/product';
 
 export default function App() {
   const [quantity, setQuantity] = useState(1);
+  const progress = (quantity - 1) / (product.maxQuantity - 1);
 
   return (
-    <>
-      <Hero />
+    <div className="shop">
+      <div className="view">
+        <Serra progress={progress} />
+        <h1>Grão da Serra</h1>
+        <p className="tag">Café especial em grãos, torrado na medida</p>
+        <p>Cada pacote de café faz o sol subir.</p>
+      </div>
       <main>
-        <WhyUs />
-        <Quote onSelect={setQuantity} />
-        <div id="comprar" className="buy">
-          <ProductSummary quantity={quantity} onChange={setQuantity} />
-        </div>
+        <ProductSummary quantity={quantity} onChange={setQuantity} />
+        <footer>Marca fictícia, criada para um desafio técnico.</footer>
       </main>
-      <footer>Grão da Serra é uma marca fictícia, criada para um desafio técnico.</footer>
-    </>
+    </div>
   );
 }
