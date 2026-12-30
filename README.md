@@ -79,4 +79,6 @@ O projeto não tem back-end, por isso não há banco de dados, Swagger UI nem AP
 
 ## Aplicação publicada
 
-A publicar.
+https://grao-da-serra-nine.vercel.app/
+
+A versão publicada roda em modo simulação (mock).
